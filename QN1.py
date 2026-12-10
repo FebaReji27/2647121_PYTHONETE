@@ -1,13 +1,8 @@
 import pandas as pd
 import numpy as np
-
-# 1. Load the dataset and display the first 10 student records
-# Replace 'student_data.csv' with your actual file path
 df = pd.read_csv("StudentPerformanceFactors - StudentPerformanceFactors.csv")
 print("--- First 10 Student Records ---")
 print(df.head(10))
-
-# 2. Display the dataset information
 print("\n--- Dataset Information ---")
 df.info()
 print("\n--- Missing Values Count ---")
@@ -18,9 +13,6 @@ for col in df.columns:
             df[col] = df[col].fillna(df[col].median())
         else:
             df[col] = df[col].fillna(df[col].mode()[0])
-
-# 4. Use NumPy to calculate summary metrics
-# Note: Adjust 'Exam_Score' if your column is strictly spelled 'Edxam_Score' in the CSV
 scores = df['Exam_Score'].to_numpy()
 hours = df['Hours_Studied'].to_numpy()
 
@@ -37,9 +29,6 @@ print("\n--- NumPy Statistics ---")
 print(f"Exam Score -> Mean: {mean_score:.2f}, Median: {median_score:.2f}, Std Dev: {std_score:.2f}")
 print(f"Hours Studied -> Min: {min_hours}, Max: {max_hours}")
 print(f"Students scoring above 80: {above_80_count}")
-
-# 5. Create 2 new columns
-# Study_Efficiency: Ratio of Exam_Score to Hours_Studied (guarding against division by zero)
 df['Study_Efficiency'] = np.where(
     df['Hours_Studied'] > 0,
     df['Exam_Score'] / df['Hours_Studied'],
